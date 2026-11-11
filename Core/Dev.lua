@@ -108,6 +108,8 @@ function Addon:DevOptions()
                 type = "execute",
                 name = "Forget the screenshots taken",
                 order = 2,
+                -- Wide enough for its name in AceGUI's button font.
+                width = 1.3,
                 func = function()
                     wipe(Dev().shots)
                 end,

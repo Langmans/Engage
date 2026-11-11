@@ -20,6 +20,16 @@ Works with Blizzard's action bars and with ElvUI's.
 It works as soon as it is installed. `/engage off` and `/engage on` switch it, `/engage options`
 opens the options (also in Settings → AddOns), with profiles.
 
+Under Target, off at first, a key taken over can also:
+
+- **let go of a dead target** (`/cleartarget [dead]`),
+- **let go of a friendly target** (`/cleartarget [help]`),
+- **target the nearest enemy when nothing is targeted** (`/targetenemy [noexists]`),
+
+so with all three a dead mob or a friend on your target is swapped for the next enemy, which the
+attack and the spell then go to. The options show the macro a key taken over runs with the ticks
+as they are.
+
 - It works on the **keys** bound to a button. Clicking a button with the mouse is left as it is.
 - Changes to your bars or key bindings during a fight count once the fight ends: until then a key
   keeps doing what it did when the fight started.
@@ -35,6 +45,8 @@ key gets an override binding (priority, so it wins over ElvUI's own) to a hidden
 addon's own: a secure macro button that runs
 
 ```
+/cleartarget [help][dead]      (the Target options, each condition only when ticked)
+/targetenemy [noexists]
 /startattack [harm,nodead]
 /click <action button> LeftButton 1
 ```
@@ -65,7 +77,8 @@ client: Ace3 from the pinned `.pkgmeta` commits, Blizzard's or ElvUI's action ba
 override bindings, spells, and the casting settings (`ActionButtonUseKeyDown`,
 `ActionButtonUseKeyHeldSpell`, `autoSelfCast`, `enableMouseoverCast`, `autoRangedCombat`).
 `client:press(key)` plays a key press out the way the game does: the override or plain binding,
-the addon's macro, `/click`, and Blizzard's own rule (`SecureActionButton_OnClick`) for when a click
+the addon's macro with its conditions (`[help]`, `[dead]`, `[harm,nodead]`, `[noexists]`, groups
+as or), `/click`, and Blizzard's own rule (`SecureActionButton_OnClick`) for when a click
 acts and when it counts as a key press for press-and-hold casting. Which unit the game then casts
 on happens in the engine and is checked in game.
 

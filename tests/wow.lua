@@ -671,10 +671,12 @@ function NewClient(opts)
     end
 
     -- A key press played out the way the game does it, as far as Lua sees it.
-    -- client.target: "enemy", "friend" or nil; client.attacking: whether the auto-attack runs;
-    -- client.used: every action an action button performed, { slot = n, keyPress = bool }, where
-    -- keyPress is what lets press-and-hold casting repeat the spell while the key is held.
-    client.target, client.attacking, client.used = "enemy", false, {}
+    -- client.target: "enemy", "deadEnemy", "friend" or nil; client.attacking: whether the
+    -- auto-attack runs; client.used: every action an action button
+    -- performed, { slot = n, keyPress = bool }, where keyPress is what lets press-and-hold casting
+    -- repeat the spell while the key is held; client.castAt: the target each of them went to.
+    -- /targetenemy finds a live enemy nearby.
+    client.target, client.attacking, client.used, client.castAt = "enemy", false, {}, {}
 
     ---Whether a click acts, as SecureActionButton_OnClick decides (Blizzard_FrameXML
     ---SecureTemplates.lua): on the down-click when the button casts on key down (its useOnKeyDown,
@@ -702,20 +704,63 @@ function NewClient(opts)
             slot = action
         end
         client.used[#client.used + 1] = { slot = slot, keyPress = (down and isKeyPress) == true }
+        client.castAt[#client.castAt + 1] = client.target or "none"
     end
 
-    ---A macro run line by line, the two commands the addon's buttons use: /startattack with
-    ---[harm,nodead] (an enemy targeted), and /click Name Button Down as SecureCmdList.CLICK parses
-    ---it (Down "1" is a down-click, nothing an up-click).
+    -- The macro conditions the addon's buttons use, about the target.
+    local CONDITIONS = {
+        harm = function(target)
+            return target == "enemy" or target == "deadEnemy"
+        end,
+        help = function(target)
+            return target == "friend"
+        end,
+        dead = function(target)
+            return target == "deadEnemy"
+        end,
+        nodead = function(target)
+            return target ~= "deadEnemy"
+        end,
+        noexists = function(target)
+            return target == nil
+        end,
+    }
+
+    ---Whether a command's conditions hold: true when it has none, else when one [group] holds,
+    ---where a group holds when every condition in it does.
+    ---@param conditions string e.g. "[help][dead]", "" for none
+    ---@return boolean
+    local function holds(conditions)
+        if conditions == "" then return true end
+        for group in conditions:gmatch("%[(.-)%]") do
+            local all = true
+            for condition in group:gmatch("[^,]+") do
+                local test = assert(CONDITIONS[condition], "unknown condition: " .. condition)
+                if not test(client.target) then all = false end
+            end
+            if all then return true end
+        end
+        return false
+    end
+
+    ---A macro run line by line, the commands the addon's buttons use: /cleartarget,
+    ---/targetenemy and /startattack with their conditions, and /click Name Button Down as
+    ---SecureCmdList.CLICK parses it (Down "1" is a down-click, nothing an up-click).
     ---@param text string
     local function runMacro(text)
         for line in text:gmatch("[^\n]+") do
-            if line == "/startattack [harm,nodead]" then
-                if client.target == "enemy" then client.attacking = true end
-            else
-                local name, mouseButton, down = line:match("^/click (%S+)%s*(%S*)%s*(.*)$")
+            local command, conditions = line:match("^/(%a+)%s*(.*)$")
+            if command == "click" then
+                local name, mouseButton, down = conditions:match("^(%S+)%s*(%S*)%s*(.*)$")
                 assert(name and mouseButton == "LeftButton", "unknown macro line: " .. line)
                 clickActionButton(_G[name], down == "1", nil)
+            elseif command == "cleartarget" then
+                if holds(conditions) then client.target = nil end
+            elseif command == "targetenemy" then
+                if holds(conditions) then client.target = "enemy" end
+            else
+                assert(command == "startattack", "unknown macro line: " .. line)
+                if holds(conditions) and client.target == "enemy" then client.attacking = true end
             end
         end
     end

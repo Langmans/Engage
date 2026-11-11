@@ -37,6 +37,11 @@ Addon.BLIZZARD_BARS = {
 local DEFAULTS = {
     profile = {
         enabled = true,
+        -- Before the auto-attack starts: let go of a dead or a friendly target, and target the
+        -- nearest enemy when there is none.
+        clearDead = false,
+        clearHelp = false,
+        targetEnemy = false,
     },
 }
 Addon.DEFAULTS = DEFAULTS

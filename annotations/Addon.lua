@@ -13,7 +13,8 @@
 ---@field Global fun(suffix: string): string a global name of the addon's own, NAME first
 ---@field spells { autoAttack: number, autoShot: number }
 ---@field BLIZZARD_BARS AddonBlizzardBar[]
----@field Wrapper fun(self: Addon, button: Button, down: boolean): Button
+---@field Macro fun(profile: AddonProfile, down: boolean): string the buttons' macro, %s for the action button
+---@field Wrapper fun(self: Addon, button: Button, macro: string): Button
 ---@field KeysChanged fun(self: Addon)
 ---@field SetupKeys fun(self: Addon)
 ---@field SetupCommands fun(self: Addon)
@@ -31,6 +32,9 @@
 
 ---@class AddonProfile
 ---@field enabled boolean whether instant attacks start the auto-attack
+---@field clearDead boolean let go of a dead target first
+---@field clearHelp boolean let go of a friendly target first
+---@field targetEnemy boolean target the nearest enemy when nothing is targeted
 
 ---@class AddonDevData
 ---@field on boolean

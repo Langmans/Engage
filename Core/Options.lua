@@ -39,6 +39,63 @@ local function ResetBounds(frame)
     frame:SetResizeBounds(ACEGUI_MIN_WIDTH, ACEGUI_MIN_HEIGHT)
 end
 
+---The current profile's settings, typed (the editor's own AceDB type knows only a plain table).
+---@return AddonProfile
+local function Profile()
+    return Addon.db.profile --[[@as AddonProfile]]
+end
+
+---A tick box bound to the profile field of its own key; a change works the keys out again.
+---@param name string
+---@param order number
+---@return table
+local function Toggle(name, order)
+    return {
+        type = "toggle",
+        name = name,
+        order = order,
+        width = "full",
+        ---@param info table AceConfig's info; its last entry is the option's key
+        ---@return boolean
+        get = function(info)
+            return Profile()[info[#info]] --[[@as boolean]]
+        end,
+        ---@param info table
+        ---@param value boolean
+        set = function(info, value)
+            Profile()[info[#info]] = value
+            Addon:KeysChanged()
+        end,
+    }
+end
+
+---The box of the target options, with the macro they make for a key taken over.
+---@return table
+local function TargetOptions()
+    return {
+        type = "group",
+        inline = true,
+        name = L.TARGET,
+        order = 4,
+        args = {
+            clearDead = Toggle(L.CLEAR_DEAD, 1),
+            clearHelp = Toggle(L.CLEAR_HELP, 2),
+            targetEnemy = Toggle(L.TARGET_ENEMY, 3),
+            previewDesc = { type = "description", name = L.PREVIEW, order = 4 },
+            preview = {
+                type = "description",
+                order = 5,
+                fontSize = "medium",
+                ---@return string
+                name = function()
+                    local macro = Addon.Macro(Profile(), GetCVarBool("ActionButtonUseKeyDown") == true)
+                    return macro:format(L.PREVIEW_BUTTON)
+                end,
+            },
+        },
+    }
+end
+
 ---The Profiles page: AceDBOptions' group with a copy of only its own entries.
 ---@return table
 local function ProfileOptions()
@@ -66,24 +123,9 @@ function Addon:GetOptionsTable()
                 order = 1,
                 args = {
                     desc = { type = "description", name = L.GENERAL_DESC, order = 1, fontSize = "medium" },
-                    enabled = {
-                        type = "toggle",
-                        name = L.ENABLED,
-                        order = 2,
-                        width = "full",
-                        ---@return boolean
-                        get = function()
-                            -- Typed: the editor's own AceDB type knows only a plain table.
-                            return (Addon.db.profile --[[@as AddonProfile]]).enabled
-                        end,
-                        ---@param _ table AceConfig's info
-                        ---@param value boolean
-                        set = function(_, value)
-                            Addon.db.profile.enabled = value
-                            Addon:KeysChanged()
-                        end,
-                    },
+                    enabled = Toggle(L.ENABLED, 2),
                     rules = { type = "description", name = L.RULES, order = 3 },
+                    target = TargetOptions(),
                     -- Only in a copy straight from the repository (Core\Dev.lua).
                     dev = Addon.DevOptions and Addon:DevOptions() or nil,
                 },

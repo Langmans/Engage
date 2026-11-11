@@ -6,7 +6,7 @@
 ## Version: @project-version@
 ## SavedVariables: EngageDB
 ## OptionalDeps: Ace3, LibStub, ElvUI
-## IconTexture: Interface\Icons\Ability_Warrior_Charge
+## IconTexture: Interface\Icons\Ability_DualWield
 ## X-License: MIT
 
 embeds.xml

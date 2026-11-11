@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Engage
+## Category: Combat
+## Notes: Instant attacks on your action bars start your auto-attack too. Macros, heals, buffs and spells with a cast time are left alone, so press-and-hold casting keeps working.
+## Author: Langmans
+## Version: @project-version@
+## SavedVariables: EngageDB
+## OptionalDeps: Ace3, LibStub, ElvUI
+## X-License: MIT
+
+embeds.xml
+Locales\enUS.lua
+Core\Core.xml

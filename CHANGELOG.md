@@ -1,0 +1,9 @@
+# Changelog
+
+## Unreleased
+
+- Keys on an instant attack start the auto-attack too (`/startattack`, then the button).
+- Macros, heals, buffs, spells with a cast time, items and the Attack/Auto Shot buttons are left
+  alone, so macros run and press-and-hold casting, self cast and mouseover cast work as before.
+- Blizzard's action bars and ElvUI's.
+- `/engage on|off|options`, options with profiles.

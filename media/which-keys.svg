@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
+  <title>Which keys Engage takes over: for a key bound to an action button, a macro, an item, Attack or Auto Shot, a spell that is not harmful, and a spell with a cast time are left alone; a harmful instant spell gets the addon's macro that starts the attack and clicks the button</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8a8fa3"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#40c040"/>
+    </marker>
+    <style>
+      .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .start { fill: #2a2614; stroke: #ffd100; stroke-width: 1.5; }
+      .ask { fill: #23262f; stroke: #5a6070; stroke-width: 1; }
+      .alone { fill: #1e2028; stroke: #3a3e4a; stroke-width: 1; stroke-dasharray: 4 3; }
+      .taken { fill: #1e2a1e; stroke: #40c040; stroke-width: 2; }
+      .q { fill: #ffffff; font-size: 12px; }
+      .gold { fill: #ffd100; font-size: 13px; }
+      .aloneHead { fill: #a0a4b4; font-size: 12px; }
+      .aloneText { fill: #8a8fa3; font-size: 11px; }
+      .takenHead { fill: #40ff40; font-size: 13px; }
+      .takenText { fill: #c8c8d0; font-size: 11px; }
+      .code { fill: #ffffff; font-family: Consolas, Menlo, monospace; font-size: 11.5px; }
+      .codeDim { fill: #8a8fa3; font-family: Consolas, Menlo, monospace; font-size: 11.5px; }
+      .flow { stroke: #8a8fa3; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .flowGreen { stroke: #40c040; stroke-width: 2; fill: none; marker-end: url(#arrowGreen); }
+      .yes { fill: #d8d8e0; font-size: 11px; }
+      .label { fill: #8a8fa3; font-size: 11px; }
+    </style>
+  </defs>
+  <rect width="880" height="520" rx="12" fill="#1b1d26"/>
+
+  <text class="col" x="20" y="36">Which keys Engage takes over</text>
+
+  <!-- Start: a key bound to an action button -->
+  <rect class="start" x="20" y="52" width="300" height="34" rx="17"/>
+  <text class="gold" x="170" y="74" text-anchor="middle">A key bound to an action button</text>
+  <path class="flow" d="M170 86 L170 102"/>
+
+  <!-- The checks, top to bottom; "yes" leads right to a button left alone -->
+  <rect class="ask" x="20" y="104" width="300" height="40" rx="4"/>
+  <text class="q" x="170" y="129" text-anchor="middle">Is it a macro?</text>
+  <path class="flow" d="M320 124 L408 124"/><text class="yes" x="352" y="118">yes</text>
+  <rect class="alone" x="410" y="104" width="450" height="40" rx="4"/>
+  <text class="aloneHead" x="424" y="121">Left alone: it runs as it is, with every condition.</text>
+  <text class="aloneText" x="424" y="136">Want the attack too? Put /startattack in the macro.</text>
+  <path class="flow" d="M170 144 L170 160"/><text class="yes" x="178" y="156">no</text>
+
+  <rect class="ask" x="20" y="162" width="300" height="40" rx="4"/>
+  <text class="q" x="170" y="187" text-anchor="middle">An item, Attack or Auto Shot?</text>
+  <path class="flow" d="M320 182 L408 182"/><text class="yes" x="352" y="176">yes</text>
+  <rect class="alone" x="410" y="162" width="450" height="40" rx="4"/>
+  <text class="aloneHead" x="424" y="179">Left alone: Attack and Auto Shot switch the</text>
+  <text class="aloneText" x="424" y="194">attack on and off themselves.</text>
+  <path class="flow" d="M170 202 L170 218"/><text class="yes" x="178" y="214">no</text>
+
+  <rect class="ask" x="20" y="220" width="300" height="40" rx="4"/>
+  <text class="q" x="170" y="245" text-anchor="middle">A spell for an enemy?</text>
+  <path class="flow" d="M320 240 L408 240"/><text class="yes" x="352" y="234">no</text>
+  <rect class="alone" x="410" y="220" width="450" height="40" rx="4"/>
+  <text class="aloneHead" x="424" y="237">Left alone: heals and buffs keep self cast and</text>
+  <text class="aloneText" x="424" y="252">mouseover cast as the game's settings say.</text>
+  <path class="flow" d="M170 260 L170 276"/><text class="yes" x="178" y="272">yes</text>
+
+  <rect class="ask" x="20" y="278" width="300" height="40" rx="4"/>
+  <text class="q" x="170" y="303" text-anchor="middle">Does it have a cast time?</text>
+  <path class="flow" d="M320 298 L408 298"/><text class="yes" x="352" y="292">yes</text>
+  <rect class="alone" x="410" y="278" width="450" height="40" rx="4"/>
+  <text class="aloneHead" x="424" y="295">Left alone: press-and-hold casting keeps</text>
+  <text class="aloneText" x="424" y="310">repeating it (Fireball, Aimed Shot).</text>
+  <path class="flowGreen" d="M170 318 L170 340"/><text class="yes" x="178" y="334">no</text>
+
+  <!-- Taken over: the key's override binding goes to the addon's own macro button -->
+  <rect class="taken" x="20" y="342" width="840" height="132" rx="6"/>
+  <text class="takenHead" x="36" y="366">Taken over: Judgement, Holy Strike, Sinister Strike and the like</text>
+  <text class="takenText" x="36" y="386">The key gets an override binding to a hidden button of the addon's own, which runs:</text>
+  <text class="codeDim" x="52" y="410">/cleartarget [help][dead]</text><text class="aloneText" x="300" y="410">only with those Target options ticked</text>
+  <text class="codeDim" x="52" y="426">/targetenemy [noexists]</text><text class="aloneText" x="300" y="426">only with that Target option ticked</text>
+  <text class="code" x="52" y="442">/startattack [harm,nodead]</text><text class="takenText" x="300" y="442">your character swings too</text>
+  <text class="code" x="52" y="458">/click &lt;action button&gt; LeftButton 1</text><text class="takenText" x="300" y="458">the button casts as before: its rank, paging and target rules</text>
+
+  <text class="label" x="20" y="500">A mouse click on a button is never touched; only keys are. Changes during a fight count once it ends.</text>
+</svg>

@@ -51,6 +51,7 @@ manual-changelog:
 ignore:
   - annotations
   - coverage
+  - media
   - tests
   - engage-dev-1.rockspec
   - stylua.toml

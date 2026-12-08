@@ -15,6 +15,8 @@ Only those keys are touched. Everything else goes to your buttons exactly as wit
 
 Works with Blizzard's action bars and with ElvUI's.
 
+![Which keys are taken over: for a key bound to an action button, a macro, an item, Attack or Auto Shot, a spell that is not for an enemy, and a spell with a cast time are left alone; an instant spell for an enemy gets the addon's macro, which starts the attack and then clicks the button.](media/which-keys.svg)
+
 ## Using it
 
 It works as soon as it is installed. `/engage off` and `/engage on` switch it, `/engage options`

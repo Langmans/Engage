@@ -9,3 +9,4 @@
 - `/engage on|off|options`, options with profiles.
 - Target options, off at first: let go of a dead or a friendly target and target the nearest
   enemy when nothing is targeted, before the attack; the options show the resulting macro.
+- With _DebugLog installed, a tab under `/dl` with how many keys are taken over.

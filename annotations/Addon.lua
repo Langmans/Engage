@@ -11,6 +11,7 @@
 ---@field db AddonDB
 ---@field DEFAULTS { profile: AddonProfile }
 ---@field Global fun(suffix: string): string a global name of the addon's own, NAME first
+---@field Log fun(category: string, text: string, problem: string?)
 ---@field spells { autoAttack: number, autoShot: number }
 ---@field BLIZZARD_BARS AddonBlizzardBar[]
 ---@field Macro fun(profile: AddonProfile, down: boolean): string the buttons' macro, %s for the action button
@@ -72,3 +73,10 @@
 ---ElvUI's engine table; nil without ElvUI.
 ---@type ElvUIEngine[]?
 ElvUI = nil
+
+---_DebugLog's global (a window of log tabs); nil when it is not loaded.
+---@class DebugLogApi
+---@field DebugLog fun(tab: string, format: string, ...: string) adds a line to the tab, made on first use
+
+---@type DebugLogApi?
+DLAPI = nil

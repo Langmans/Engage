@@ -5,7 +5,7 @@
 ## Author: Langmans
 ## Version: @project-version@
 ## SavedVariables: EngageDB
-## OptionalDeps: Ace3, LibStub, ElvUI
+## OptionalDeps: Ace3, LibStub, ElvUI, _DebugLog
 ## IconTexture: Interface\Icons\Ability_DualWield
 ## X-License: MIT
 

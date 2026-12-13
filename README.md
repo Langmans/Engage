@@ -63,6 +63,9 @@ The keys are worked out again, once per frame, after any change to the bars, pag
 bindings or the cast-on-key-down setting, and at the end of combat (override bindings cannot
 change during it).
 
+With _DebugLog installed, `Core\Debug.lua` logs the buttons made, how many keys go to them and when
+they wait for the end of a fight, in a tab of its own under `/dl`.
+
 ### Files
 
 - `Core\Addon.lua`: the addon object, the spells and bars it knows, the saved settings (AceDB).

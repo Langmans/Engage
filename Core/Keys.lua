@@ -15,6 +15,8 @@ local Addon = ns
 -- also hears the events after which the keys are worked out again.
 local owner = CreateFrame("Frame")
 local queued = false
+-- How many keys go to the addon's buttons, counted anew each time, and the number the log has last.
+local taken, logged = 0, 0
 
 -- Spell ID -> true for the spells whose button switches the auto-attack itself.
 ---@type table<number, true>
@@ -64,6 +66,7 @@ function Addon:Wrapper(button, macro)
         wrapper = CreateFrame("Button", name, UIParent, "SecureActionButtonTemplate")
         wrapper:SetAttribute("type", "macro")
         wrapper:RegisterForClicks("AnyDown", "AnyUp")
+        self.Log("keys", "button for " .. button:GetName())
     end
     wrapper:SetAttribute("macrotext", macro:format(button:GetName()))
     return wrapper
@@ -73,6 +76,7 @@ end
 ---@param wrapperName string
 ---@param ... string the keys
 local function BindKeys(wrapperName, ...)
+    taken = taken + select("#", ...)
     for i = 1, select("#", ...) do
         SetOverrideBindingClick(owner, true, (select(i, ...)), wrapperName)
     end
@@ -97,11 +101,8 @@ local function ElvUIActionBars()
     return engine:GetModule("ActionBars", true)
 end
 
----Works the keys out again from the bars, the key bindings and the setting.
-local function Update()
-    queued = false
-    if InCombatLockdown() then return end
-    ClearOverrideBindings(owner)
+---Takes over the keys of every button on the bars that shows an instant attack.
+local function TakeKeys()
     local profile = Addon.db.profile --[[@as AddonProfile]]
     if not profile.enabled then return end
     local macro = Addon.Macro(profile, GetCVarBool("ActionButtonUseKeyDown") == true)
@@ -124,6 +125,21 @@ local function Update()
             if button then Consider(button, button.action, bar.command .. i, macro) end
         end
     end
+end
+
+---Works the keys out again from the bars, the key bindings and the setting.
+local function Update()
+    queued = false
+    if InCombatLockdown() then
+        Addon.Log("keys", "wait for its end", "in combat")
+        return
+    end
+    ClearOverrideBindings(owner)
+    taken = 0
+    TakeKeys()
+    if taken == logged then return end
+    logged = taken
+    Addon.Log("keys", taken .. " taken over")
 end
 
 ---Works the keys out again on the next frame, once for every change until then.

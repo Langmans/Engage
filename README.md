@@ -4,6 +4,10 @@ Instant attacks on your action bars start your auto-attack too, for WoW: Forever
 Judgement, Holy Strike or Sinister Strike on an enemy and your character swings as well, as if the
 spell were a macro with `/startattack` in front.
 
+> [!NOTE]
+> **Inspiration:** AutoStartAttack, which broke my mouseover macros. Engage does the same job but
+> leaves everything else on your bars alone.
+
 Only those keys are touched. Everything else goes to your buttons exactly as without the addon:
 
 - **Macros** run as they are, with every condition (`[mod:shift]`, `[@mouseover]`, `[known:]`, ...).

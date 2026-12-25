@@ -49,6 +49,7 @@ manual-changelog:
 
 # Files starting with a dot are left out by the packager already.
 ignore:
+  - tools
   - annotations
   - coverage
   - media

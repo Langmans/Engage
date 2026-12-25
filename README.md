@@ -43,6 +43,10 @@ as they are.
   the button through the addon, and the game only repeats a spell for a key on the button itself.
   That is why spells with a cast time are left alone.
 
+## Options
+
+![The options of Engage: Start the auto-attack with instant attacks; Let go of a dead target; Let go of a friendly target; Target the nearest enemy when nothing is targeted](media/options.svg)
+
 ## How it works
 
 For every action button with a key bound to it, the addon looks at what the button shows. When

@@ -42,6 +42,11 @@ externals:
     commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
     path: AceConfig-3.0
 
+# CurseForge lists these with the file as embedded. The packager finds the others itself; Ace3 comes from GitHub, which
+# does not say which CurseForge project it is.
+embedded-libraries:
+  - ace3
+
 # Release notes come from this file instead of the commit log.
 manual-changelog:
   filename: CHANGELOG.md

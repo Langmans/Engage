@@ -7,39 +7,39 @@ package-as: Engage
 externals:
   Libs/LibStub:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: LibStub
   Libs/CallbackHandler-1.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: CallbackHandler-1.0
   Libs/AceAddon-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceAddon-3.0
   Libs/AceConsole-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceConsole-3.0
   Libs/AceDB-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceDB-3.0
   Libs/AceDBOptions-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceDBOptions-3.0
   Libs/AceLocale-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceLocale-3.0
   Libs/AceGUI-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceGUI-3.0
   Libs/AceConfig-3.0:
     url: https://github.com/WoWUIDev/Ace3.git
-    commit: 40f4cc1356ae7fcc0cf71fc0a19dc7d50d6ae6c2
+    commit: 10daff5768c546e95b19fbfad8e966ce02fd96b2
     path: AceConfig-3.0
 
 # CurseForge lists these with the file as embedded. The packager finds the others itself; Ace3 comes from GitHub, which

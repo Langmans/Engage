@@ -109,3 +109,7 @@ Every name the game sees comes from the folder's name (`Addon.NAME`): the saved 
 (`<NAME><action button>`). `tests\names_spec.lua` loads the addon as "Tester" to prove it. By hand:
 the folder, the `.toc`'s file name, `## Title` and `## SavedVariables`, `.pkgmeta`'s `package-as`,
 the rockspec, and this README.
+
+## License
+
+MIT. The libraries it brings keep [their own](https://github.com/Langmans/Engage/blob/main/Licenses/README.md).
